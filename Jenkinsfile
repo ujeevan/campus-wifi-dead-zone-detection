@@ -1,10 +1,11 @@
+
 pipeline {
     agent any
 
     stages {
         stage('Checkout') {
             steps {
-                echo 'Getting Campus Wi-Fi project code from GitHub'
+                echo 'Getting Campus Wi-Fi project from GitHub'
                 checkout scm
             }
         }
@@ -12,11 +13,12 @@ pipeline {
         stage('Validate Project') {
             steps {
                 echo 'Checking project files...'
-                sh '''
-                    test -f app.py
-                    test -f requirements.txt
-                    test -d templates
-                    test -d static
+
+                bat '''
+                    if not exist app.py exit /b 1
+                    if not exist requirements.txt exit /b 1
+                    if not exist templates exit /b 1
+                    if not exist static exit /b 1
                 '''
             }
         }
