@@ -23,17 +23,17 @@ pipeline {
             }
         }
 
-        stage('Check Docker') {
-            steps {
-                bat 'docker version'
-            }
-        }
+       stage('Check Docker') {
+    steps {
+        bat '"C:/Users/Jeevan/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" version'
+    }
+}
 
-        stage('Build Docker Image') {
-            steps {
-                bat 'docker build -t campus-wifi-app:latest .'
-            }
-        }
+stage('Build Docker Image') {
+    steps {
+        bat '"C:/Users/Jeevan/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t campus-wifi-app:latest .'
+    }
+}
     }
 
     post {
