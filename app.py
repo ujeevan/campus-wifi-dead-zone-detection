@@ -8,7 +8,11 @@ app.secret_key = "campus-wifi-project"
 
 # Database path
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASE = os.path.join(BASE_DIR, "database.db")
+
+INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
+os.makedirs(INSTANCE_DIR, exist_ok=True)
+
+DATABASE = os.path.join(INSTANCE_DIR, "database.db")
 
 
 # Create database connection
@@ -139,11 +143,12 @@ def health():
     return {"status": "healthy"}, 200
 
 
-if __name__ == "__main__":
-    initialize_database()
+# Initialize database for both Flask and Gunicorn
+initialize_database()
 
+if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=5000,
-        debug=True
+        debug=False
     )
