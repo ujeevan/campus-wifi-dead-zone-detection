@@ -34,16 +34,18 @@ stage('Build Docker Image') {
         bat '"C:/Users/Jeevan/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t campus-wifi-app:latest .'
     }
 }
+
 stage('Deploy Application') {
     steps {
         echo 'Deploying Campus Wi-Fi application...'
 
         bat '''
-            docker rm -f campus-wifi-container 2>NUL
-            docker run -d --name campus-wifi-container -p 5000:5000 -v campus-wifi-data:/app/instance --restart unless-stopped campus-wifi-app:latest
+            "C:/Users/Jeevan/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" rm -f campus-wifi-container 2>NUL
+            "C:/Users/Jeevan/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" run -d --name campus-wifi-container -p 5000:5000 -v campus-wifi-data:/app/instance --restart unless-stopped campus-wifi-app:latest
         '''
     }
 }
+
     }
 
     post {
