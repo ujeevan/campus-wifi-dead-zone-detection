@@ -5,37 +5,43 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Getting Campus Wi-Fi project from GitHub'
+                echo 'Fetching code from GitHub'
                 checkout scm
             }
         }
 
         stage('Validate Project') {
             steps {
-                echo 'Checking project files...'
-
+                echo 'Validating project files'
                 bat '''
                     if not exist app.py exit /b 1
                     if not exist requirements.txt exit /b 1
                     if not exist templates exit /b 1
                     if not exist static exit /b 1
+                    if not exist Dockerfile exit /b 1
                 '''
             }
         }
 
-        stage('Build Status') {
+        stage('Check Docker') {
             steps {
-                echo 'Campus Wi-Fi project validation successful!'
+                bat 'docker version'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t campus-wifi-app:latest .'
             }
         }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'SUCCESS: Campus Wi-Fi Docker image built!'
         }
         failure {
-            echo 'CI Pipeline failed. Check the console output.'
+            echo 'FAILED: Check the pipeline console output.'
         }
     }
 }
