@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Campus Wi-Fi Monitor</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/report">Report Issue</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<main class="dashboard">
+
+    <h1>Wi-Fi Monitoring Dashboard</h1>
+    <p class="section-subtitle">Campus network reports and signal analysis</p>
+
+    <div class="cards statistics">
+
+        <div class="card stat-card">
+            <h2>{{ total }}</h2>
+            <p>Total Reports</p>
+        </div>
+
+        <div class="card stat-card">
+            <h2>{{ dead_zones }}</h2>
+            <p>Dead Zones</p>
+        </div>
+
+        <div class="card stat-card">
+            <h2>{{ weak }}</h2>
+            <p>Weak Areas</p>
+        </div>
+
+        <div class="card stat-card">
+            <h2>{{ good }}</h2>
+            <p>Good / Excellent</p>
+        </div>
+
+    </div>
+
+    <div class="report-heading">
+        <h2>Submitted Wi-Fi Reports</h2>
+        <a href="/report" class="btn">+ Add Report</a>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Building</th>
+                    <th>Location</th>
+                    <th>Signal</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for report in reports %}
+                <tr>
+                    <td>{{ report.id }}</td>
+                    <td>{{ report.building }}</td>
+                    <td>{{ report.location }}</td>
+                    <td>{{ report.signal_strength }} dBm</td>
+                    <td>
+                        <span class="status {{ report.status|lower|replace(' ', '-') }}">
+                            {{ report.status }}
+                        </span>
+                    </td>
+                    <td>{{ report.notes or '-' }}</td>
+                    <td>{{ report.created_at }}</td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7" class="empty">
+                        No Wi-Fi reports available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<footer>
+    <p>Campus Wi-Fi Monitor | Admin Dashboard</p>
+</footer>
+
+</body>
+</html>

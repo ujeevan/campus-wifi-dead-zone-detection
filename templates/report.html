@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Wi-Fi Issue</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Campus Wi-Fi Monitor</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/report">Report Issue</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<div class="form-container">
+
+    <h1>Report Wi-Fi Problem</h1>
+    <p class="section-subtitle">Tell us where you are experiencing poor connectivity.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/report">
+
+        <label>Building Name</label>
+        <input
+            type="text"
+            name="building"
+            placeholder="Example: ISE Block"
+            required
+        >
+
+        <label>Location</label>
+        <input
+            type="text"
+            name="location"
+            placeholder="Example: Classroom 101"
+            required
+        >
+
+        <label>Wi-Fi Signal Strength (dBm)</label>
+        <input
+            type="number"
+            name="signal_strength"
+            placeholder="Example: -85"
+            min="-120"
+            max="0"
+            step="any"
+            required
+        >
+
+        <label>Additional Information</label>
+        <textarea
+            name="notes"
+            placeholder="Describe your connectivity problem..."
+        ></textarea>
+
+        <button type="submit" class="btn">Submit Report</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

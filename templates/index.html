@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Wi-Fi Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Campus Wi-Fi Monitor</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/report">Report Issue</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">SMART CAMPUS NETWORK</span>
+        <h1>Campus Wi-Fi Dead Zone Detection System</h1>
+        <p>
+            Identify weak Wi-Fi areas, report connectivity problems
+            and help improve internet coverage across your campus.
+        </p>
+
+        <a href="/report" class="btn">Report Wi-Fi Problem</a>
+        <a href="/dashboard" class="btn btn-dark">View Dashboard</a>
+    </div>
+</section>
+
+<section class="info-section">
+    <h2>Our Main Features</h2>
+    <p class="section-subtitle">Making campus connectivity better</p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon">📶</div>
+            <h3>Signal Monitoring</h3>
+            <p>Collect Wi-Fi signal readings from different campus locations.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📍</div>
+            <h3>Dead Zone Detection</h3>
+            <p>Identify locations with weak or unavailable connectivity.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Admin Dashboard</h3>
+            <p>Monitor reports and understand campus network problems.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Campus Wi-Fi Monitor | Smart Network Management Project</p>
+</footer>
+
+</body>
+</html>
